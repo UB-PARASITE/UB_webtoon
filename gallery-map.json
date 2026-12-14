@@ -3,31 +3,38 @@
   "galleries": {
     "mada": {
       "displayName": "次元管理局",
-      "dataDirectory": "次元管理局"
+      "dataDirectory": "次元管理局",
+      "identifier": "mada"
     },
     "bownavi": {
       "displayName": "貓狗島嶼",
-      "dataDirectory": "貓狗島嶼"
+      "dataDirectory": "貓狗島嶼",
+      "identifier": "bownavi"
     },
     "dohwa": {
       "displayName": "桃華戀歌",
-      "dataDirectory": "桃華戀歌"
+      "dataDirectory": "桃華戀歌",
+      "identifier": "dohwa"
     },
-	"desert": {
+    "desert": {
       "displayName": "沙漠王國",
-      "dataDirectory": "沙漠王國"
+      "dataDirectory": "沙漠王國",
+      "identifier": "desert"
     },
-	"lastchaos": {
+    "lastchaos": {
       "displayName": "Last Chaos",
-      "dataDirectory": "Last Chaos"
+      "dataDirectory": "Last Chaos",
+      "identifier": "lastchaos"
     },
-	"dashjump": {
+    "dashjump": {
       "displayName": "Dash Jump",
-      "dataDirectory": "Dash Jump"
+      "dataDirectory": "Dash Jump",
+      "identifier": "dashjump"
     },
     "atelier": {
       "displayName": "童話藝廊",
-      "dataDirectory": "童話藝廊"
+      "dataDirectory": "童話藝廊",
+      "identifier": "atelier"
     }
   }
 }
