@@ -38,19 +38,19 @@ body[data-theme="light"] .back-home{color:var(--accent);border-color:#9bb7c5}
 <div class="hero"><h2>UB漫畫網</h2><p>① 不確定是否支援手機模式<BR>② 可能會出現機翻內容，比較新的翻譯倒是可能會出現AI翻譯<BR>③ 漫畫的翻譯將會不斷更新，敬請期待<BR>④ 有𒌒符號/ＵＢ為翻譯者標誌，本人意見不代表漫畫內容，敬請注意</p></div>
 <div class="section-head"><h2>漫畫列表</h2></div>
 <div class="home-gallery-grid">
-<button class="episode" id="homeDimension" type="button">
+<button class="episode" id="homeDimension" data-gallery="mada" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/Main.png" alt="次元管理局預覽圖示">
 <div class="ep-meta"><strong>次元管理局</strong></div><span class="read">選擇話數 →</span>
 </button>
-<button class="episode" id="homeDogs">
+<button class="episode" id="homeDogs" data-gallery="bownavi" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E8%B2%93%E7%8B%97%E5%B3%B6%E5%B6%BC/Main.png" alt="貓狗島嶼預覽圖示">
 <div class="ep-meta"><strong>貓狗島嶼</strong></div><span class="read">選擇話數 →</span>
 </button>
-<button class="episode" id="homeFairy" type="button">
+<button class="episode" id="homeFairy" data-gallery="atelier" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/Main.png" alt="童話藝廊預覽圖示">
 <div class="ep-meta"><strong>童話藝廊</strong></div><span class="read">選擇話數 →</span>
 </button>
-<button class="episode" id="homeDohwa" type="button">
+<button class="episode" id="homeDohwa" data-gallery="dohwa" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%A1%83%E8%8F%AF%E6%88%80%E6%AD%8C/Main.png" alt="桃華戀歌預覽圖示">
 <div class="ep-meta"><strong>桃華戀歌</strong></div><span class="read">選擇話數 →</span>
 </button>
@@ -84,6 +84,22 @@ body[data-theme="light"] .back-home{color:var(--accent);border-color:#9bb7c5}
 </main>
 <audio id="bgm" loop preload="none" src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/BGM.ogg"></audio>
 <script>
+async function sortHomeGalleriesByMap(){
+  const container=document.querySelector('.home-gallery-grid');
+  if(!container)return;
+  try{
+    const response=await fetch('https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon/main/gallery-map.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('gallery-map.json 載入失敗：'+response.status);
+    const map=await response.json();
+    const galleries=map.galleries||{};
+    Object.keys(galleries).forEach(identifier=>{
+      const card=container.querySelector('[data-gallery="'+CSS.escape(identifier)+'"]');
+      if(card)container.appendChild(card);
+    });
+  }catch(error){
+    console.error('無法依 gallery-map.json 排列漫畫項目：',error);
+  }
+}
 const dataSets={mada:{title:'次元管理局',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/',bgm:'BGM.ogg',episodes:[{n:0,count:6,ext:'png'},{n:1,count:8,ext:'png'},{n:2,count:9,ext:'png'},{n:3,locked:true},{n:4,locked:true},{n:5,locked:true},{n:'331',title:'次元331的往事',type:'youtube',videoId:'mW7ihBrj8VY'}],grid:'episodeGrid',view:'dimensionView'},bownavi:{title:'貓狗島嶼',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E8%B2%93%E7%8B%97%E5%B3%B6%E5%B6%BC/',bgm:'bgm-bownavi_park_2.ogg',episodes:[{n:0,count:5,ext:'jpg',previewExt:'png'},{n:1,count:6,ext:'jpg',previewExt:'png'},{n:2,count:8,ext:'jpg',previewExt:'png'},{n:3,count:4,ext:'jpg',previewExt:'png'},{n:4,count:6,ext:'jpg',previewExt:'jpg'},{n:5,count:5,ext:'jpg',previewExt:'jpg'}],grid:'dogEpisodeGrid',view:'dogView'},atelier:{title:'童話藝廊',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/',bgm:'BGM.ogg',episodes:[{n:0,count:13,ext:'jpg'},{n:1,count:10,ext:'jpg'},{n:2,count:8,ext:'jpg'},{n:3,count:11,ext:'jpg'},{n:4,count:14,ext:'jpg'}],grid:'fairyEpisodeGrid',view:'fairyView'},dohwa:{title:'桃華戀歌',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%A1%83%E8%8F%AF%E6%88%80%E6%AD%8C/',bgm:'BGM.ogg',episodes:[{n:0,count:1,ext:'jpg',preview:'EP0.jpg'},{n:1,count:5,ext:'jpg',preview:'EP1.jpg'},{n:2,count:5,ext:'jpg',preview:'EP2.jpg'},{n:3,count:5,ext:'jpg',preview:'EP3.jpg'},{n:4,count:6,ext:'jpg',preview:'EP4.jpg'}],grid:'dohwaEpisodeGrid',view:'dohwaView'}};
 let currentGallery='mada';let currentConfig=dataSets.mada;
 const $=id=>document.getElementById(id);
@@ -117,6 +133,7 @@ makeEpisodeCards('mada');
 makeEpisodeCards('bownavi');
 makeEpisodeCards('atelier');
 makeEpisodeCards('dohwa');
+sortHomeGalleriesByMap();
 </script>
 </body>
 </html>
