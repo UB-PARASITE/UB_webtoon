@@ -24,15 +24,26 @@ main{max-width:1180px;margin:auto;padding:54px 24px 90px}.eyebrow{color:var(--ac
 <section id="homeView">
 <div class="hero"><h2>UB漫畫網</h2><p>① 不確定是否支援手機模式<BR>② 可能會出現機翻內容，比較新的翻譯倒是可能會出現AI翻譯<BR>③ 漫畫的翻譯將會不斷更新，敬請期待<BR>④ 有𒌒符號/ＵＢ為翻譯者標誌，本人意見不代表漫畫內容，敬請注意</p></div>
 <div class="section-head"><h2>漫畫列表</h2></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
 <button class="episode" style="max-width:390px;width:100%" id="homeDimension" type="button">
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/Main.png" alt="次元管理局預覽圖示">
 <div class="ep-meta"><strong>次元管理局</strong></div><span class="read">選擇話數 →</span>
 </button>
+<button class="episode" style="max-width:390px;width:100%" id="homeFairy" type="button">
+<img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/Main.png" alt="童話藝廊預覽圖示">
+<div class="ep-meta"><strong>童話藝廊</strong></div><span class="read">選擇話數 →</span>
+</button>
+</div>
 </section>
 <section id="dimensionView" class="hidden">
 <div class="hero"><button class="back-home" id="backHomeBtn" type="button">← 返回列表</button><h2>次元管理局</h2><p>選擇話數開始閱讀。</p></div>
 <div class="section-head"><h2>話數選擇</h2></div>
 <div class="episode-grid" id="episodeGrid"></div>
+</section>
+<section id="fairyView" class="hidden">
+<div class="hero"><button class="back-home" id="backHomeFairyBtn" type="button">← 返回列表</button><h2>童話藝廊</h2><p>選擇話數開始閱讀。</p></div>
+<div class="section-head"><h2>話數選擇</h2></div>
+<div class="episode-grid" id="fairyEpisodeGrid"></div>
 </section>
 <section id="reader">
 <div class="reader-top"><button id="backBtn" type="button">← 返回列表</button><div class="reader-title" id="readerTitle">次元管理局 · 第 0 話</div><div class="reader-tools"><button id="minusBtn" type="button" aria-label="縮小">−</button><input id="zoom" class="zoom-range" type="range" min="25" max="200" step="5" value="100" aria-label="閱讀縮放"><span class="zoom-value" id="zoomValue">100%</span><button id="plusBtn" type="button" aria-label="放大">＋</button></div></div>
@@ -42,26 +53,29 @@ main{max-width:1180px;margin:auto;padding:54px 24px 90px}.eyebrow{color:var(--ac
 </main>
 <audio id="bgm" loop preload="none" src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/BGM.ogg"></audio>
 <script>
-const base='https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/';
-const episodes=[{n:0,count:6},{n:1,count:8},{n:2,count:9}];
+const dataSets={dimension:{title:'次元管理局',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/',episodes:[{n:0,count:6,ext:'png'},{n:1,count:8,ext:'png'},{n:2,count:9,ext:'png'}],grid:'episodeGrid',view:'dimensionView'},fairy:{title:'童話藝廊',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/',episodes:[{n:0,count:13,ext:'jpg'},{n:1,count:10,ext:'jpg'},{n:2,count:8,ext:'jpg'},{n:3,count:11,ext:'jpg'},{n:4,count:14,ext:'jpg'}],grid:'fairyEpisodeGrid',view:'fairyView'}};
+let currentGallery='dimension';let currentConfig=dataSets.dimension;
 const $=id=>document.getElementById(id);
 let zoom=100,currentEpisode=null,minWidth=0;
 const bgm=$('bgm');
-function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='dimension');$('reader').style.display=view==='reader'?'block':'none';}
-function enterDimension(){showView('dimension');bgm.volume=.45;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
-function makeEpisodeCards(){$('episodeGrid').innerHTML=episodes.map(ep=>'<button class="episode" type="button" data-ep="'+ep.n+'"><img loading="lazy" src="'+base+'EP'+ep.n+'.png" alt="第'+ep.n+'話預覽圖"><div class="ep-meta"><strong>第'+ep.n+'話</strong></div><span class="read">閱讀漫畫 →</span></button>').join('');$('episodeGrid').querySelectorAll('[data-ep]').forEach(btn=>btn.addEventListener('click',()=>openEpisode(Number(btn.dataset.ep))));}
+function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='dimension');$('fairyView').classList.toggle('hidden',view!=='fairy');$('reader').style.display=view==='reader'?'block':'none';}
+function enterGallery(key){currentGallery=key;currentConfig=dataSets[key];showView(currentConfig.view==='dimensionView'?'dimension':'fairy');bgm.src=currentConfig.base+'BGM.ogg';bgm.volume=.45;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
+function makeEpisodeCards(key){const config=dataSets[key],grid=$(config.grid);grid.innerHTML=config.episodes.map(ep=>'<button class="episode" type="button" data-ep="'+ep.n+'"><img loading="lazy" src="'+config.base+'EP'+ep.n+'.'+ep.ext+'" alt="第'+ep.n+'話預覽圖"><div class="ep-meta"><strong>第'+ep.n+'話</strong></div><span class="read">閱讀漫畫 →</span></button>').join('');grid.querySelectorAll('[data-ep]').forEach(btn=>btn.addEventListener('click',()=>openEpisode(Number(btn.dataset.ep))));}
 function setZoom(value){zoom=Math.max(25,Math.min(200,Number(value)));$('zoom').value=zoom;$('zoomValue').textContent=zoom+'%';applyWidths();}
 function applyWidths(){if(!minWidth)return;const width=minWidth*zoom/100;$('pages').querySelectorAll('img').forEach(img=>{img.style.width=width+'px';});}
-function updateDpad(){const index=episodes.findIndex(ep=>ep.n===currentEpisode);const prev=$('readerDpad').querySelector('[data-dir="left"]');const next=$('readerDpad').querySelector('[data-dir="right"]');prev.disabled=index<=0;next.disabled=index<0||index>=episodes.length-1;}
-$('readerDpad').querySelectorAll('button[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.disabled)return;const dir=btn.dataset.dir;if(dir==='up')window.scrollBy({top:-Math.max(240,window.innerHeight*.75),behavior:'smooth'});else if(dir==='down')window.scrollBy({top:Math.max(240,window.innerHeight*.75),behavior:'smooth'});else{const index=episodes.findIndex(ep=>ep.n===currentEpisode);const target=episodes[index+(dir==='left'?-1:1)];if(target)openEpisode(target.n);}}));
-function openEpisode(n){currentEpisode=n;zoom=100;minWidth=0;$('zoom').value=100;$('zoomValue').textContent='100%';$('readerTitle').textContent='次元管理局 · 第'+n+'話';updateDpad();const pages=$('pages');pages.classList.add('is-loading');const total=episodes.find(e=>e.n===n).count;let settled=0,failed=0;pages.innerHTML='<div class="page-loading" id="loadStatus">正在載入漫畫圖片……<div class="load-progress"><div class="load-progress-bar" id="loadProgressBar"></div></div><div class="load-count" id="loadCount">0 / '+total+'</div></div>';showView('reader');function updateProgress(){const bar=$('loadProgressBar'),count=$('loadCount');if(bar)bar.style.width=(settled/total*100)+'%';if(count)count.textContent=settled+' / '+total+(failed?'（'+failed+' 張載入失敗）':'');if(settled===total){pages.classList.remove('is-loading');const status=$('loadStatus');if(status)status.remove();applyWidths();}}for(let i=1;i<=total;i++){const img=new Image();img.alt='第'+n+'話 第'+i+'張';img.loading='eager';img.decoding='async';img.addEventListener('load',()=>{minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;settled++;updateProgress();applyWidths();});img.addEventListener('error',()=>{failed++;settled++;const err=document.createElement('div');err.className='page-loading';err.textContent='第 '+i+' 張圖片載入失敗';img.replaceWith(err);updateProgress();});pages.appendChild(img);img.src=base+'EP'+n+'/'+i+'.png';if(img.complete){if(img.naturalWidth>0){minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;settled++;updateProgress();}else if(img.naturalWidth===0){/* 等待 error 事件處理 */}}}}
-$('homeDimension').addEventListener('click',enterDimension);
+function updateDpad(){const index=currentConfig.episodes.findIndex(ep=>ep.n===currentEpisode);const prev=$('readerDpad').querySelector('[data-dir="left"]');const next=$('readerDpad').querySelector('[data-dir="right"]');prev.disabled=index<=0;next.disabled=index<0||index>=episodes.length-1;}
+$('readerDpad').querySelectorAll('button[data-dir]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.disabled)return;const dir=btn.dataset.dir;if(dir==='up')window.scrollBy({top:-Math.max(240,window.innerHeight*.75),behavior:'smooth'});else if(dir==='down')window.scrollBy({top:Math.max(240,window.innerHeight*.75),behavior:'smooth'});else{const index=currentConfig.episodes.findIndex(ep=>ep.n===currentEpisode);const target=currentConfig.episodes[index+(dir==='left'?-1:1)];if(target)openEpisode(target.n);}}));
+function openEpisode(n){currentEpisode=n;zoom=100;minWidth=0;$('zoom').value=100;$('zoomValue').textContent='100%';$('readerTitle').textContent=currentConfig.title+' · 第'+n+'話';updateDpad();const pages=$('pages');pages.classList.add('is-loading');const episode=currentConfig.episodes.find(e=>e.n===n);const total=episode.count;let settled=0,failed=0;pages.innerHTML='<div class="page-loading" id="loadStatus">正在載入漫畫圖片……<div class="load-progress"><div class="load-progress-bar" id="loadProgressBar"></div></div><div class="load-count" id="loadCount">0 / '+total+'</div></div>';showView('reader');function updateProgress(){const bar=$('loadProgressBar'),count=$('loadCount');if(bar)bar.style.width=(settled/total*100)+'%';if(count)count.textContent=settled+' / '+total+(failed?'（'+failed+' 張載入失敗）':'');if(settled===total){pages.classList.remove('is-loading');const status=$('loadStatus');if(status)status.remove();applyWidths();}}for(let i=1;i<=total;i++){const img=new Image();img.alt='第'+n+'話 第'+i+'張';img.loading='eager';img.decoding='async';img.addEventListener('load',()=>{minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;settled++;updateProgress();applyWidths();});img.addEventListener('error',()=>{failed++;settled++;const err=document.createElement('div');err.className='page-loading';err.textContent='第 '+i+' 張圖片載入失敗';img.replaceWith(err);updateProgress();});pages.appendChild(img);img.src=currentConfig.base+'EP'+n+'/'+i+'.'+episode.ext;if(img.complete){if(img.naturalWidth>0){minWidth=minWidth?Math.min(minWidth,img.naturalWidth):img.naturalWidth;settled++;updateProgress();}else if(img.naturalWidth===0){/* 等待 error 事件處理 */}}}}
+$('homeDimension').addEventListener('click',()=>enterGallery('dimension'));
+$('homeFairy').addEventListener('click',()=>enterGallery('fairy'));
+$('backHomeFairyBtn').addEventListener('click',()=>showView('home'));
 $('backHomeBtn').addEventListener('click',()=>showView('home'));
-$('backBtn').addEventListener('click',()=>showView('dimension'));
+$('backBtn').addEventListener('click',()=>showView(currentConfig.view==='dimensionView'?'dimension':'fairy'));
 $('zoom').addEventListener('input',e=>setZoom(e.target.value));
 $('minusBtn').addEventListener('click',()=>setZoom(zoom-10));
 $('plusBtn').addEventListener('click',()=>setZoom(zoom+10));
-makeEpisodeCards();
+makeEpisodeCards('dimension');
+makeEpisodeCards('fairy');
 </script>
 </body>
 </html>
