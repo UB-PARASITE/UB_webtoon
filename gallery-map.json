@@ -35,6 +35,11 @@
       "displayName": "童話藝廊",
       "dataDirectory": "童話藝廊",
       "identifier": "atelier"
+    },
+	"prisma": {
+      "displayName": "魔法稜鏡",
+      "dataDirectory": "魔法稜鏡",
+      "identifier": "prisma"
     }
   }
 }
