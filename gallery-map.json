@@ -9,6 +9,22 @@
       "displayName": "貓狗島嶼",
       "dataDirectory": "貓狗島嶼"
     },
+    "dohwa": {
+      "displayName": "桃華戀歌",
+      "dataDirectory": "桃華戀歌"
+    },
+	"desert": {
+      "displayName": "沙漠王國",
+      "dataDirectory": "沙漠王國"
+    },
+	"lastchaos": {
+      "displayName": "Last Chaos",
+      "dataDirectory": "Last Chaos"
+    },
+	"dashjump": {
+      "displayName": "Dash Jump",
+      "dataDirectory": "Dash Jump"
+    },
     "atelier": {
       "displayName": "童話藝廊",
       "dataDirectory": "童話藝廊"
