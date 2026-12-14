@@ -70,7 +70,7 @@ $('homeDimension').addEventListener('click',()=>enterGallery('dimension'));
 $('homeFairy').addEventListener('click',()=>enterGallery('fairy'));
 $('backHomeFairyBtn').addEventListener('click',()=>showView('home'));
 $('backHomeBtn').addEventListener('click',()=>showView('home'));
-$('backBtn').addEventListener('click',()=>{showView(currentConfig.view==='dimensionView'?'dimension':'fairy');if(currentEpisode!=='331'){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}});
+$('backBtn').addEventListener('click',()=>{showView(currentConfig.view==='dimensionView'?'dimension':'fairy');const p=bgm.play();if(p&&p.catch)p.catch(()=>{});});
 $('zoom').addEventListener('input',e=>setZoom(e.target.value));
 $('minusBtn').addEventListener('click',()=>setZoom(zoom-10));
 $('plusBtn').addEventListener('click',()=>setZoom(zoom+10));
