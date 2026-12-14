@@ -50,6 +50,10 @@ body[data-theme="light"] .back-home{color:var(--accent);border-color:#9bb7c5}
 <img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/Main.png" alt="童話藝廊預覽圖示">
 <div class="ep-meta"><strong>童話藝廊</strong></div><span class="read">選擇話數 →</span>
 </button>
+<button class="episode" id="homeDohwa" type="button">
+<img src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%A1%83%E8%8F%AF%E6%88%80%E6%AD%8C/Main.png" alt="桃華戀歌預覽圖示">
+<div class="ep-meta"><strong>桃華戀歌</strong></div><span class="read">選擇話數 →</span>
+</button>
 </div>
 </section>
 <section id="dimensionView" class="hidden">
@@ -67,6 +71,11 @@ body[data-theme="light"] .back-home{color:var(--accent);border-color:#9bb7c5}
 <div class="section-head"><h2>話數選擇</h2></div>
 <div class="episode-grid" id="fairyEpisodeGrid"></div>
 </section>
+<section id="dohwaView" class="hidden">
+<div class="hero"><button class="back-home" id="backHomeDohwaBtn" type="button">← 返回列表</button><h2>桃華戀歌</h2><p>選擇話數開始閱讀。</p></div>
+<div class="section-head"><h2>話數選擇</h2></div>
+<div class="episode-grid" id="dohwaEpisodeGrid"></div>
+</section>
 <section id="reader">
 <div class="reader-top"><button id="backBtn" type="button">← 返回列表</button><div class="reader-title" id="readerTitle">次元管理局 · 第 0 話</div><div class="reader-tools" id="reader-tools"><button id="minusBtn" type="button" aria-label="縮小">−</button><input id="zoom" class="zoom-range" type="range" min="25" max="200" step="5" value="100" aria-label="閱讀縮放"><span class="zoom-value" id="zoomValue">100%</span><button id="plusBtn" type="button" aria-label="放大">＋</button></div></div>
 <div class="pages" id="pages"><div class="page-loading">正在載入漫畫……</div></div>
@@ -75,14 +84,14 @@ body[data-theme="light"] .back-home{color:var(--accent);border-color:#9bb7c5}
 </main>
 <audio id="bgm" loop preload="none" src="https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/BGM.ogg"></audio>
 <script>
-const dataSets={mada:{title:'次元管理局',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/',bgm:'BGM.ogg',episodes:[{n:0,count:6,ext:'png'},{n:1,count:8,ext:'png'},{n:2,count:9,ext:'png'},{n:3,locked:true},{n:4,locked:true},{n:5,locked:true},{n:'331',title:'次元331的往事',type:'youtube',videoId:'mW7ihBrj8VY'}],grid:'episodeGrid',view:'dimensionView'},bownavi:{title:'貓狗島嶼',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E8%B2%93%E7%8B%97%E5%B3%B6%E5%B6%BC/',bgm:'bgm-bownavi_park_2.ogg',episodes:[{n:0,count:5,ext:'jpg',previewExt:'png'},{n:1,count:6,ext:'jpg',previewExt:'png'},{n:2,count:8,ext:'jpg',previewExt:'png'},{n:3,count:4,ext:'jpg',previewExt:'png'},{n:4,count:6,ext:'jpg',previewExt:'jpg'},{n:5,count:5,ext:'jpg',previewExt:'jpg'}],grid:'dogEpisodeGrid',view:'dogView'},atelier:{title:'童話藝廊',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/',bgm:'BGM.ogg',episodes:[{n:0,count:13,ext:'jpg'},{n:1,count:10,ext:'jpg'},{n:2,count:8,ext:'jpg'},{n:3,count:11,ext:'jpg'},{n:4,count:14,ext:'jpg'}],grid:'fairyEpisodeGrid',view:'fairyView'}};
+const dataSets={mada:{title:'次元管理局',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/',bgm:'BGM.ogg',episodes:[{n:0,count:6,ext:'png'},{n:1,count:8,ext:'png'},{n:2,count:9,ext:'png'},{n:3,locked:true},{n:4,locked:true},{n:5,locked:true},{n:'331',title:'次元331的往事',type:'youtube',videoId:'mW7ihBrj8VY'}],grid:'episodeGrid',view:'dimensionView'},bownavi:{title:'貓狗島嶼',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E8%B2%93%E7%8B%97%E5%B3%B6%E5%B6%BC/',bgm:'bgm-bownavi_park_2.ogg',episodes:[{n:0,count:5,ext:'jpg',previewExt:'png'},{n:1,count:6,ext:'jpg',previewExt:'png'},{n:2,count:8,ext:'jpg',previewExt:'png'},{n:3,count:4,ext:'jpg',previewExt:'png'},{n:4,count:6,ext:'jpg',previewExt:'jpg'},{n:5,count:5,ext:'jpg',previewExt:'jpg'}],grid:'dogEpisodeGrid',view:'dogView'},atelier:{title:'童話藝廊',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E7%AB%A5%E8%A9%B1%E8%97%9D%E5%BB%8A/',bgm:'BGM.ogg',episodes:[{n:0,count:13,ext:'jpg'},{n:1,count:10,ext:'jpg'},{n:2,count:8,ext:'jpg'},{n:3,count:11,ext:'jpg'},{n:4,count:14,ext:'jpg'}],grid:'fairyEpisodeGrid',view:'fairyView'},dohwa:{title:'桃華戀歌',base:'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%A1%83%E8%8F%AF%E6%88%80%E6%AD%8C/',bgm:'BGM.ogg',episodes:[{n:0,count:1,ext:'jpg',preview:'EP0/1.jpg'},{n:1,count:5,ext:'jpg'},{n:2,count:5,ext:'jpg'},{n:3,count:5,ext:'jpg'},{n:4,count:6,ext:'jpg'}],grid:'dohwaEpisodeGrid',view:'dohwaView'}};
 let currentGallery='mada';let currentConfig=dataSets.mada;
 const $=id=>document.getElementById(id);
 let zoom=100,currentEpisode=null,minWidth=0;
 const bgm=$('bgm');
-function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='mada');$('dogView').classList.toggle('hidden',view!=='dog'&&view!=='bownavi');$('fairyView').classList.toggle('hidden',view!=='atelier');$('reader').style.display=view==='reader'?'block':'none';}
+function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('dimensionView').classList.toggle('hidden',view!=='mada');$('dogView').classList.toggle('hidden',view!=='dog'&&view!=='bownavi');$('fairyView').classList.toggle('hidden',view!=='atelier');$('dohwaView').classList.toggle('hidden',view!=='dohwa');$('reader').style.display=view==='reader'?'block':'none';}
 function enterGallery(key){currentGallery=key;currentConfig=dataSets[key];showView(key);bgm.src=currentConfig.base+currentConfig.bgm;bgm.volume=.45;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
-function makeEpisodeCards(key){const config=dataSets[key],grid=$(config.grid);grid.innerHTML=config.episodes.map(ep=>'<button class="episode'+(ep.locked?' locked':'')+'" type="button" data-ep="'+ep.n+'"'+(ep.locked?' disabled aria-disabled="true"':'')+'><img loading="lazy" src="'+(ep.type==='youtube'?'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/EX1.png':config.base+'EP'+ep.n+'.'+(ep.previewExt||config.previewExt||'png'))+'" alt="'+(ep.title||'第'+ep.n+'話')+'預覽圖"><div class="ep-meta"><strong>'+(ep.title||'第'+ep.n+'話')+'</strong></div><span class="read">'+(ep.locked?'尚未開放':ep.type==='youtube'?'觀看影片 →':'閱讀漫畫 →')+'</span></button>').join('');grid.querySelectorAll('[data-ep]:not(:disabled)').forEach(btn=>btn.addEventListener('click',()=>{const ep=config.episodes.find(item=>String(item.n)===btn.dataset.ep);openEpisode(ep.n);}));}
+function makeEpisodeCards(key){const config=dataSets[key],grid=$(config.grid);grid.innerHTML=config.episodes.map(ep=>'<button class="episode'+(ep.locked?' locked':'')+'" type="button" data-ep="'+ep.n+'"'+(ep.locked?' disabled aria-disabled="true"':'')+'><img loading="lazy" src="'+(ep.type==='youtube'?'https://raw.githubusercontent.com/UB-PARASITE/UB_webtoon_data/main/%E6%AC%A1%E5%85%83%E7%AE%A1%E7%90%86%E5%B1%80/EX1.png':config.base+(ep.preview||('EP'+ep.n+'.'+(ep.previewExt||config.previewExt||'png'))))+'" alt="'+(ep.title||'第'+ep.n+'話')+'預覽圖"><div class="ep-meta"><strong>'+(ep.title||'第'+ep.n+'話')+'</strong></div><span class="read">'+(ep.locked?'尚未開放':ep.type==='youtube'?'觀看影片 →':'閱讀漫畫 →')+'</span></button>').join('');grid.querySelectorAll('[data-ep]:not(:disabled)').forEach(btn=>btn.addEventListener('click',()=>{const ep=config.episodes.find(item=>String(item.n)===btn.dataset.ep);openEpisode(ep.n);}));}
 function setZoom(value){zoom=Math.max(25,Math.min(200,Number(value)));$('zoom').value=zoom;$('zoomValue').textContent=zoom+'%';applyWidths();}
 function applyWidths(){if(!minWidth)return;const width=minWidth*zoom/100;$('pages').querySelectorAll('img').forEach(img=>{img.style.width=width+'px';});}
 function updateDpad(){const index=currentConfig.episodes.findIndex(ep=>ep.n===currentEpisode);const prev=$('readerDpad').querySelector('[data-dir="left"]');const next=$('readerDpad').querySelector('[data-dir="right"]');prev.disabled=index<=0;next.disabled=index<0||index>=currentConfig.episodes.length-1;}
@@ -94,6 +103,8 @@ applyTheme(savedTheme==='light'?'light':'dark');
 $('themeToggle').addEventListener('click',()=>{const next=document.body.dataset.theme==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem('ub-webtoon-theme',next)}catch(e){}});
 $('homeDimension').addEventListener('click',()=>enterGallery('mada'));
 $('homeFairy').addEventListener('click',()=>enterGallery('atelier'));
+$('homeDohwa').addEventListener('click',()=>enterGallery('dohwa'));
+$('backHomeDohwaBtn').addEventListener('click',()=>showView('home'));
 $('backHomeFairyBtn').addEventListener('click',()=>showView('home'));
 $('homeDogs').addEventListener('click',()=>enterGallery('bownavi'));
 $('backHomeDogBtn').addEventListener('click',()=>showView('home'));
@@ -105,6 +116,7 @@ $('plusBtn').addEventListener('click',()=>setZoom(zoom+10));
 makeEpisodeCards('mada');
 makeEpisodeCards('bownavi');
 makeEpisodeCards('atelier');
+makeEpisodeCards('dohwa');
 </script>
 </body>
 </html>
