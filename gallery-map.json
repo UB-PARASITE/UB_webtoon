@@ -2,17 +2,14 @@
   "version": 1,
   "galleries": {
     "mada": {
-      "identifier": "mada",
       "displayName": "次元管理局",
       "dataDirectory": "次元管理局"
     },
     "bownavi": {
-      "identifier": "bownavi",
       "displayName": "貓狗島嶼",
       "dataDirectory": "貓狗島嶼"
     },
     "atelier": {
-      "identifier": "atelier",
       "displayName": "童話藝廊",
       "dataDirectory": "童話藝廊"
     }
